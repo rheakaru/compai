@@ -14,14 +14,14 @@ import type { InstagramPost } from '@/lib/site/instagram';
 import type { PublicTestimonial } from '@/lib/rhai/testimonials';
 import { INSTAGRAM_URL, InstagramGlyph, PERSONAL_SITE, SiteFooter, SiteHeader } from './SiteChrome';
 import { VoiceWall } from './VoiceWall';
+import { EngagementStrip, type StripPost } from './plates/EngagementStrip';
+import { VideoDisc } from './plates/VideoDisc';
 import { FAQS } from '@/lib/site/faq';
 import { MODULE_COUNT, TIERS } from '@/lib/site/workshops';
 import {
-  AtomFigure,
   CoverFigure,
   DotRing,
   Key,
-  NestedFigure,
   PlateHead,
   PlateLabel,
   SpiralFigure,
@@ -29,18 +29,30 @@ import {
   TendrilFigure,
   TierFigure,
   TriangleFigure,
-  VennFigure
+  VennFigure,
+  OCHRE,
+  POWDER,
+  SAGE
 } from './plates/Plates';
 
 const MARKETING_TOOL = 'https://compai-marketing.web.app';
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz';
 
+// The three build logs drawn as covers in the Writing plate.
+const WRITING_COVERS: { slug: string; kind: 'tree' | 'uw' | 'snail'; ground: string }[] = [
+  { slug: 'hoovu-dashboard', kind: 'tree', ground: 'bg-ochre' },
+  { slug: 'vanaja', kind: 'uw', ground: 'bg-powder' },
+  { slug: 'ai-cmo', kind: 'snail', ground: 'bg-blush' }
+];
+
 export function RhaiHome({
   instagram = [],
-  testimonials
+  testimonials,
+  posts = []
 }: {
   instagram?: InstagramPost[];
   testimonials?: PublicTestimonial[];
+  posts?: StripPost[];
 }) {
   return (
     <main className="plates min-h-screen bg-paper text-plum">
@@ -146,44 +158,9 @@ export function RhaiHome({
         </div>
       </section>
 
-      {/* Plate III · Recent engagements — two real engagements. */}
-      <section className="bg-paper">
-        <div className="pl-wrap pl-sec flex flex-col gap-10">
-          <PlateLabel>Plate III · Recent engagements</PlateLabel>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,500px),1fr))] gap-7">
-            <article className="flex flex-col gap-[18px]">
-              <div className="flex h-[260px] items-center justify-center bg-powder p-6 sm:h-[320px]">
-                <div className="h-full w-[min(320px,100%)]">
-                  <NestedFigure />
-                </div>
-              </div>
-              <PlateLabel>Dodla Dairy · 2-day leadership workshop</PlateLabel>
-              <p className="pl-body">
-                Two months of discovery, a 70-page demo intelligence dashboard built for their operation, then two
-                days with the leadership team and department-by-department deep-dives. Every department left naming
-                what it doesn&apos;t measure yet — and the dashboard was the excuse, not the point.
-              </p>
-              <a href="/writing/dodla-dairy" className="pl-link self-start">
-                Read the field notes →
-              </a>
-            </article>
-            <article className="flex flex-col gap-[18px]">
-              <div className="flex h-[260px] items-center justify-center bg-lilac p-6 sm:h-[320px]">
-                <div className="aspect-square h-full max-w-full">
-                  <AtomFigure />
-                </div>
-              </div>
-              <PlateLabel>Bliss Aerospace · build day</PlateLabel>
-              <p className="pl-body">
-                Twenty thousand parts and no single screen to plan them on. Six hours inside their factory, then a
-                build day with their planning team on a Microsoft tenant they already owned. They walked out with a
-                working scheduler, one person who could extend it, and a punch-list of what to build next. Zero new
-                vendors, zero new contracts.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
+      {/* Plate III · Recent engagements — engagements, then build logs, in a
+          horizontal strip; each plate links to its write-up. */}
+      <EngagementStrip posts={posts} />
 
       {/* Counted — numbers inside discs, on ochre. */}
       <section className="bg-ochre">
@@ -291,7 +268,7 @@ export function RhaiHome({
       )}
 
       {/* Plate V · Try one, free — the giveaway, and the hiring tool. Blush. */}
-      <section id="tool" className="bg-blush">
+      <section id="tool" className="bg-powder">
         <div className="pl-wrap pl-sec grid grid-cols-[repeat(auto-fit,minmax(min(100%,500px),1fr))] gap-7">
           <article className="flex flex-col gap-5 bg-paper p-7 sm:p-9">
             <PlateLabel>Plate V · Try one, free</PlateLabel>
@@ -391,7 +368,7 @@ export function RhaiHome({
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,290px),1fr))] gap-6">
             {TIERS.map((tier, i) => (
               <article key={tier.id} className="flex flex-col gap-3.5 bg-paper p-7 text-plum sm:p-8">
-                <TierFigure tier={i as 0 | 1 | 2} />
+                <TierFigure tier={i as 0 | 1 | 2} fills={[SAGE, POWDER, OCHRE]} />
                 <PlateLabel>{tier.name}</PlateLabel>
                 <p className="m-0 font-garamond text-[44px] leading-none">{tier.price}</p>
                 <p className="pl-key m-0">{tier.shape}</p>
@@ -468,12 +445,11 @@ export function RhaiHome({
       {/* Plate IX · Who's behind Rhai — sage, Rhea in a disc. */}
       <section className="bg-sage">
         <div className="pl-wrap pl-sec flex flex-wrap items-center gap-14">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/img/writing/ignite-ai/agent.jpg"
-            alt="Rhea Karuturi teaching"
-            className="aspect-square w-[min(340px,100%)] flex-none rounded-full border-[1.2px] border-plum object-cover"
-            style={{ objectPosition: '16% 40%' }}
+          <VideoDisc
+            src="/img/site/launch-party.mp4"
+            poster="/img/site/launch-party-poster.jpg"
+            label="Rhea Karuturi speaking at the Rhai launch party"
+            position="45% 30%"
           />
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
             <PlateHead label="Plate IX · Who's behind Rhai">The people you actually work with.</PlateHead>
@@ -510,16 +486,23 @@ export function RhaiHome({
           <PlateHead label="Plate X · Writing">
             Build logs, <i>not thought leadership.</i>
           </PlateHead>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6" aria-hidden>
-            <div className="bg-ochre p-7">
-              <CoverFigure kind="tree" />
-            </div>
-            <div className="bg-powder p-7">
-              <CoverFigure kind="uw" />
-            </div>
-            <div className="bg-blush p-7">
-              <CoverFigure kind="snail" />
-            </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
+            {WRITING_COVERS.map(c => {
+              const post = posts.find(p => p.slug === c.slug);
+              if (!post) return null;
+              return (
+                <a key={c.slug} href={`/writing/${c.slug}`} className="group flex flex-col no-underline">
+                  <div className={`p-7 ${c.ground}`} aria-hidden>
+                    <CoverFigure kind={c.kind} />
+                  </div>
+                  <p className="pl-label mt-4">Build log</p>
+                  <h3 className="mt-2 font-garamond text-[22px] leading-[1.2] group-hover:underline group-hover:underline-offset-4">
+                    {post.title}
+                  </h3>
+                  <span className="pl-link mt-3 self-start group-hover:text-brick">Read the build log →</span>
+                </a>
+              );
+            })}
           </div>
           <p className="pl-body max-w-[760px]">
             Every write-up is something we actually built and shipped — including the parts that didn&apos;t work.

@@ -4,7 +4,7 @@
 // runs in Bangalore and Hyderabad. Sits at heyrhai.com/hang-w-ai. Uses the
 // same design system as RhaiHome so the two pages feel like one site.
 
-import { PlatesWordmark } from './plates/Plates';
+import { PhotoDiscs, PlatesWordmark } from './plates/Plates';
 
 const CONTACT_EMAIL = 'rhea@heyrhai.com';
 const INTROS_WHATSAPP = 'https://chat.whatsapp.com/BSZLG7tXuZm85IaaaVj7fN';
@@ -59,6 +59,23 @@ export function HangWithAI() {
               What a session looks like ↓
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* The rooms so far — photos from sessions, in discs. */}
+      <section className="border-b border-ink-200/60 bg-paper">
+        <div className="pl-wrap flex flex-col gap-10 py-[72px] sm:py-24">
+          <p className="pl-label m-0">In the room</p>
+          <PhotoDiscs
+            photos={[
+              { src: '/img/site/hang-session.jpg', alt: 'A Hang w AI group, smiling after a session', position: '55% 60%' },
+              { src: '/img/site/hang-episode-seven.jpg', alt: 'Rhea laughing beside an "Episode Seven" slide', position: '30% 50%' },
+              { src: '/img/site/hang-group-2.jpg', alt: 'A Hang w AI group after a session', position: '50% 55%' },
+              { src: '/img/site/hang-room.jpg', alt: 'People building on laptops around a table', position: '60% 70%' },
+              { src: '/img/site/hang-group-4.jpg', alt: 'A Hang w AI group standing together', position: '45% 50%' },
+              { src: '/img/site/hang-group-3.jpg', alt: 'A Hang w AI group, some kneeling in front', position: '50% 55%' }
+            ]}
+          />
         </div>
       </section>
 

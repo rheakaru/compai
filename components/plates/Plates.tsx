@@ -174,10 +174,7 @@ export function TendrilFigure({ label }: { label: string }) {
 /** Spiral route: a → b → c, the shape of an engagement. */
 export function SpiralFigure({ label }: { label: string }) {
   return (
-    <svg viewBox="0 0 420 300" className="h-auto w-full" role="img" aria-label={label}>
-      <circle cx="210" cy="150" r="130" fill="none" stroke={PLUM} />
-      <circle cx="210" cy="150" r="90" fill={BLUSH} stroke={PLUM} />
-      <circle cx="210" cy="150" r="50" fill={CREAM} stroke={PLUM} />
+    <svg viewBox="70 0 260 280" className="h-auto w-full" role="img" aria-label={label}>
       <path
         d="M210 150 C230 140 240 170 220 182 C190 200 160 170 170 140 C182 100 240 92 268 120 C300 152 290 220 240 240 C180 262 112 230 96 170 C80 108 120 40 200 26"
         fill="none"
@@ -325,4 +322,30 @@ export function roman(n: number): string {
     }
   }
   return out;
+}
+
+/** A row of photos cropped to discs, each with a lettered key line below. */
+export function PhotoDiscs({ photos }: { photos: { src: string; alt: string; caption?: string; position?: string }[] }) {
+  const letters = 'abcdefgh';
+  return (
+    <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,150px),1fr))] gap-x-6 gap-y-8 p-0">
+      {photos.map((p, i) => (
+        <li key={p.src} className="flex flex-col items-center gap-3 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={p.src}
+            alt={p.alt}
+            loading="lazy"
+            className="aspect-square w-full max-w-[260px] rounded-full border-[1.2px] border-plum object-cover"
+            style={{ objectPosition: p.position ?? '50% 50%' }}
+          />
+          {p.caption && (
+            <p className="pl-key m-0 max-w-[240px]">
+              <i>{letters[i]}.</i> {p.caption}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
 }

@@ -6,13 +6,13 @@
 // is, how dashboards are thought about, the three tiers, and the commercial
 // fine print. The module library lives one level down at /workshops/modules.
 //
-// Presentation is Rhai Plates. The hero takes af Klint's Adulthood palette
-// (mauve, black, lemon); the rest alternate the core grounds.
+// Presentation is Rhai Plates. The hero sets af Klint's Adulthood forms (white,
+// black, lemon) on sage; the rest alternate the core grounds.
 
 import Link from 'next/link';
 import { CONTACT_EMAIL, SiteFooter, SiteHeader } from './SiteChrome';
 import { FINE_PRINT, MODULE_COUNT, TIERS } from '@/lib/site/workshops';
-import { AtomFigure, BLUSH, CREAM, DotRing, OCHRE, PLUM, POWDER, PlateHead, PlateLabel, TierFigure } from './plates/Plates';
+import { AtomFigure, BLUSH, CREAM, DotRing, OCHRE, PLUM, POWDER, PhotoDiscs, PlateHead, PlateLabel, TierFigure } from './plates/Plates';
 
 const DASHBOARD_STAGES = [
   { stage: 'Capture', body: 'What the company actually knows, in one place it can be read from.' },
@@ -37,8 +37,8 @@ export function WorkshopsPage() {
     <main className="plates min-h-screen bg-paper text-plum">
       <SiteHeader />
 
-      {/* Hero — Adulthood: mauve ground, white, lemon, one black form. */}
-      <section className="bg-mauve">
+      {/* Hero — Adulthood forms on sage: white, lemon, one black form. */}
+      <section className="bg-sage">
         <div className="pl-wrap flex flex-wrap items-center gap-14 pb-24 pt-20 sm:pt-[88px]">
           <div className="flex min-w-0 flex-[1_1_500px] flex-col gap-6">
             <PlateLabel>Workshops · In person · Bangalore &amp; San Francisco</PlateLabel>
@@ -67,7 +67,7 @@ export function WorkshopsPage() {
             </svg>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/img/site/hang-group.jpg"
+              src="/img/site/hang-group-3.jpg"
               alt="A room of people building with AI"
               className="absolute left-[15%] top-[20%] aspect-square w-1/2 rounded-full object-cover"
             />
@@ -102,18 +102,33 @@ export function WorkshopsPage() {
         </div>
       </section>
 
-      {/* Plate II · Who runs it — sage. */}
-      <section id="who" className="bg-sage">
+      {/* Plate II · In the room — photos from sessions, in discs. */}
+      <section className="bg-paper">
+        <div className="pl-wrap flex flex-col gap-10 pb-[72px] sm:pb-24">
+          <PlateLabel>Plate II · In the room</PlateLabel>
+          <PhotoDiscs
+            photos={[
+              { src: '/img/site/nightschool-hub.jpg', alt: 'The Night School group outside The Hub, holding certificates', caption: 'Night School at The Hub', position: '50% 70%' },
+              { src: '/img/site/renaissance-soorya.jpg', alt: 'Rhea with Soorya in front of an "AI at Renaissance" slide', caption: 'AI at Renaissance, with Soorya', position: '50% 45%' },
+              { src: '/img/site/hang-episode-seven.jpg', alt: 'Rhea laughing beside an "Episode Seven" slide', caption: 'Hang w AI, Episode Seven', position: '35% 50%' },
+              { src: '/img/site/hang-room.jpg', alt: 'People building on laptops around a table at Hang w AI', caption: 'A Hang w AI session', position: '60% 70%' }
+            ]}
+          />
+        </div>
+      </section>
+
+      {/* Plate III · Who runs it — powder. */}
+      <section id="who" className="bg-powder">
         <div className="pl-wrap pl-sec flex flex-wrap items-center gap-14">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/img/writing/ignite-ai/agent.jpg"
-            alt="Rhea Karuturi teaching at Ignite AI"
+            src="/img/site/nightschool-talk.jpg"
+            alt="Rhea Karuturi teaching at Night School, The Hub"
             className="aspect-square w-[min(340px,100%)] flex-none rounded-full border-[1.2px] border-plum object-cover"
-            style={{ objectPosition: '16% 40%' }}
+            style={{ objectPosition: '50% 30%' }}
           />
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
-            <PlateHead label="Plate II · Who runs it">Rhea Karuturi.</PlateHead>
+            <PlateHead label="Plate III · Who runs it">Rhea Karuturi.</PlateHead>
             <p className="pl-body">
               For the last seven years I&apos;ve been co-founder and CTO of Hoovu Fresh, a B2B puja-flower supply
               chain running across nine Indian cities. The AI that runs Hoovu became the operating system the
@@ -135,11 +150,11 @@ export function WorkshopsPage() {
         </div>
       </section>
 
-      {/* Plate III · The method — the atom square, a–d. */}
+      {/* Plate IV · The method — the atom square, a–d. */}
       <section className="bg-paper">
         <div className="pl-wrap pl-sec flex flex-wrap items-center gap-14">
           <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
-            <PlateHead label="Plate III · The method">
+            <PlateHead label="Plate IV · The method">
               Nothing here is written <i>for the first time.</i>
             </PlateHead>
             <ol className="m-0 flex list-none flex-col p-0">
@@ -170,7 +185,7 @@ export function WorkshopsPage() {
         </div>
       </section>
 
-      {/* Plate IV · Dashboards — plum, the split circle. */}
+      {/* Plate V · Dashboards — plum, the split circle. */}
       <section id="dashboards" className="pl-on-dark bg-plum text-paper">
         <div className="pl-wrap pl-sec flex flex-wrap items-start gap-14">
           <div className="min-w-0 flex-[0_1_380px]" style={{ maxWidth: 'min(380px,100%)' }}>
@@ -188,7 +203,7 @@ export function WorkshopsPage() {
             </svg>
           </div>
           <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-5">
-            <PlateHead label="Plate IV · The part that's different">
+            <PlateHead label="Plate V · The part that's different">
               A report you read, <i>or an operator that works.</i>
             </PlateHead>
             <p className="pl-body">
@@ -217,10 +232,10 @@ export function WorkshopsPage() {
         </div>
       </section>
 
-      {/* Plate V · What it costs — three plates, three grounds. */}
+      {/* Plate VI · What it costs — three plates, three grounds. */}
       <section id="pricing" className="bg-paper">
         <div className="pl-wrap pl-sec flex flex-col gap-10">
-          <PlateHead label="Plate V · What it costs">
+          <PlateHead label="Plate VI · What it costs">
             Three formats. <i>Same terms for everyone.</i>
           </PlateHead>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-6">
@@ -242,10 +257,10 @@ export function WorkshopsPage() {
         </div>
       </section>
 
-      {/* Plate VI · The finer print — lilac, lettered. */}
+      {/* Plate VII · The finer print — lilac, lettered. */}
       <section className="bg-lilac">
         <div className="pl-wrap flex flex-col gap-8 py-[72px] sm:py-[88px]">
-          <PlateLabel>Plate VI · The finer print</PlateLabel>
+          <PlateLabel>Plate VII · The finer print</PlateLabel>
           <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-7">
             {FINE_PRINT.map((item, i) => (
               <div key={item.label} className="pl-rule flex flex-col gap-2 pt-4">
@@ -259,11 +274,11 @@ export function WorkshopsPage() {
         </div>
       </section>
 
-      {/* Plate VII · Next step — brick closes the page. */}
+      {/* Plate VIII · Next step — brick closes the page. */}
       <section className="pl-on-dark bg-brick text-paper">
         <div className="mx-auto flex max-w-[1000px] flex-col items-center gap-6 px-5 py-[88px] text-center sm:px-8 sm:py-[110px]">
           <DotRing size={96} />
-          <PlateLabel>Plate VII · Next step</PlateLabel>
+          <PlateLabel>Plate VIII · Next step</PlateLabel>
           <h2 className="pl-h2 text-[clamp(36px,5vw,56px)]">
             Tell me <i>the room.</i>
           </h2>

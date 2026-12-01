@@ -4,6 +4,7 @@ import { RhaiHome } from '@/components/RhaiHome';
 import { FAQS } from '@/lib/site/faq';
 import { getInstagramPosts } from '@/lib/site/instagram';
 import { listPublicTestimonials } from '@/lib/rhai/testimonials-server';
+import { allPosts } from '@/lib/writing/posts';
 
 export const dynamic = 'force-dynamic';
 
@@ -128,7 +129,11 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationLd, websiteLd, faqLd]) }}
       />
-      <RhaiHome instagram={instagram} testimonials={testimonials} />
+      <RhaiHome
+        instagram={instagram}
+        testimonials={testimonials}
+        posts={allPosts().map(({ slug, title, dek, tags }) => ({ slug, title, dek, tags }))}
+      />
     </>
   );
 }
