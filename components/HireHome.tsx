@@ -5,6 +5,7 @@
 // the jobs list. Any Google account can use it — this is the self-serve
 // product, not the operator dashboard.
 
+import { PlatesWordmark } from './plates/Plates';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -17,14 +18,23 @@ export function HireHome() {
   const { user, signIn, signOut } = useAuth();
 
   return (
-    <main className="min-h-screen bg-cream text-ink-900">
+    // Signed out, this is a heyrhai.com page and wears Rhai Plates; signed in,
+    // the workspace keeps the operator look.
+    <main className={`min-h-screen bg-cream text-ink-900 ${user ? '' : 'plates'}`}>
       <header className="border-b border-ink-200/60">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-          <Link href="/" className="flex items-baseline gap-2 text-ink-900">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
-            <span className="font-display text-[17px] font-medium tracking-tight">Rhai</span>
-            <span className="text-[13px] text-ink-400">Interviews</span>
-          </Link>
+          {user ? (
+            <Link href="/" className="flex items-baseline gap-2 text-ink-900">
+              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
+              <span className="font-display text-[17px] font-medium tracking-tight">Rhai</span>
+              <span className="text-[13px] text-ink-400">Interviews</span>
+            </Link>
+          ) : (
+            <Link href="/" className="flex items-center gap-2.5 no-underline">
+              <PlatesWordmark />
+              <span className="font-cormorant text-[17px] font-medium">Interviews</span>
+            </Link>
+          )}
           <div className="flex items-center gap-3 text-xs">
             {user ? (
               <>
@@ -58,7 +68,7 @@ export function HireHome() {
 function Marketing({ onStart }: { onStart: () => void }) {
   return (
     <div>
-      <section className="border-b border-ink-200/60">
+      <section className="border-b border-ink-200/60 bg-blush">
         <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
           <p className="eyebrow">Rhai Interviews</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">

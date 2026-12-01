@@ -9,6 +9,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from './AuthProvider';
+import { PlatesWordmark } from './plates/Plates';
 
 interface NavItem {
   href: string;
@@ -30,8 +31,35 @@ const NAV: NavItem[] = [
   { href: '/admin/funnel', label: 'Funnel', match: p => p.startsWith('/admin/funnel') }
 ];
 
+// The heyrhai.com brochure pages wear Rhai Plates (see `.plates` in
+// globals.css). The case studies under /writing keep their own designs, and
+// the tools (interviews, rooms, the dashboard) keep the operator look.
+const BESPOKE_WRITING = [
+  '/writing/dodla-dairy',
+  '/writing/hester-biosciences',
+  '/writing/ignite-ai-chief-of-staff',
+  '/writing/kmc-constructions'
+];
+export function isPlatesRoute(p: string): boolean {
+  if (BESPOKE_WRITING.some(b => p === b || p.startsWith(`${b}/`))) return false;
+  return (
+    p === '/' ||
+    p === '/hang-w-ai' ||
+    p === '/talk' ||
+    p === '/privacy' ||
+    p === '/instagram' ||
+    p === '/hire/how-it-works' ||
+    p.startsWith('/about') ||
+    p.startsWith('/answers') ||
+    p.startsWith('/workshops') ||
+    p.startsWith('/careers') ||
+    p.startsWith('/writing')
+  );
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '/';
+  const plates = isPlatesRoute(pathname);
 
   // Public candidate-facing interview pages get neutral chrome — no nav into
   // the dashboard, no sign-in chip. Just the wordmark.
@@ -41,13 +69,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith('/chief-of-staff') ||
     pathname.startsWith('/kmc-workshop')) {
     return (
-      <div className="min-h-screen">
-        <header className="border-b border-ink-200/70 bg-cream/85">
-          <div className="mx-auto flex h-14 max-w-3xl items-center px-4">
-            <span className="flex items-baseline gap-2 text-ink-900">
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
-              <span className="font-display text-[17px] font-medium tracking-tight">Rhai</span>
-            </span>
+      <div className={`min-h-screen ${plates ? 'plates bg-paper' : ''}`}>
+        <header className={plates ? 'border-b border-plum/20 bg-paper' : 'border-b border-ink-200/70 bg-cream/85'}>
+          <div className={`mx-auto flex items-center px-4 ${plates ? 'h-16 max-w-3xl' : 'h-14 max-w-3xl'}`}>
+            {plates ? (
+              <PlatesWordmark />
+            ) : (
+              <span className="flex items-baseline gap-2 text-ink-900">
+                <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
+                <span className="font-display text-[17px] font-medium tracking-tight">Rhai</span>
+              </span>
+            )}
           </div>
         </header>
         <div>{children}</div>
@@ -75,7 +107,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith('/join') ||
     pathname.startsWith('/r/')
   ) {
-    return <div className="min-h-screen">{children}</div>;
+    return <div className={`min-h-screen ${plates ? 'plates bg-paper' : ''}`}>{children}</div>;
   }
 
   return (

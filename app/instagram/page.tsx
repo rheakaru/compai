@@ -43,7 +43,7 @@ export default async function InstagramPage() {
       <SiteHeader />
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
 
-      <section className="border-b border-ink-200/60">
+      <section className="border-b border-ink-200/60 bg-blush">
         <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
           <p className="eyebrow">Instagram · @heyrhai</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.08] tracking-tight text-ink-900 sm:text-5xl">

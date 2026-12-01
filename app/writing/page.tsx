@@ -41,7 +41,7 @@ export default function WritingIndexPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
 
-      <section className="border-b border-ink-200/60">
+      <section className="border-b border-ink-200/60 bg-blush">
         <div className="mx-auto max-w-3xl px-6 py-20 sm:py-24">
           <p className="eyebrow">Writing</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.08] tracking-tight text-ink-900 sm:text-5xl">

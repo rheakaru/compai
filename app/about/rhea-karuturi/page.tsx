@@ -114,7 +114,7 @@ export default function RheaPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ))}
 
-      <section className="border-b border-ink-200/60">
+      <section className="border-b border-ink-200/60 bg-sage">
         <div className="mx-auto max-w-3xl px-6 py-20 sm:py-24">
           <p className="eyebrow">
             <Link href="/about" className="hover:text-accent">
@@ -268,7 +268,7 @@ export default function RheaPage() {
 
 function Block({ eyebrow, title, tint, children }: { eyebrow: string; title: string; tint?: boolean; children: React.ReactNode }) {
   return (
-    <section className={`border-b border-ink-200/60 ${tint ? 'bg-cream-50' : ''}`}>
+    <section className={`border-b border-ink-200/60 ${tint ? 'bg-blush' : ''}`}>
       <div className="mx-auto max-w-3xl px-6 py-14">
         <p className="eyebrow">{eyebrow}</p>
         <h2 className="mt-3 font-display text-3xl tracking-tight text-ink-900">{title}</h2>

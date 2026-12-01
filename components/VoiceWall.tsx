@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { PublicTestimonial } from '@/lib/rhai/testimonials';
+import { PlayGlyph } from './plates/Plates';
 
 export function VoiceWall({ initial }: { initial?: PublicTestimonial[] }) {
   // `initial` comes from the server render, so the transcripts are in the page
@@ -73,15 +74,15 @@ export function VoiceWall({ initial }: { initial?: PublicTestimonial[] }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <section className="border-b border-ink-200/60 bg-cream-100">
-      <div className="relative mx-auto max-w-5xl px-6 py-20">
-        <p className="eyebrow">In their own voice</p>
-        <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight text-ink-900 sm:text-4xl">
-          What people say after a session.
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-700">
-          Real voices from the room — tap to listen, or read what they said.
-        </p>
+    <section className="bg-paper">
+      <div className="pl-wrap pl-sec relative flex flex-col gap-10">
+        <div className="flex flex-col gap-3">
+          <p className="pl-label m-0">In their own voice</p>
+          <h2 className="pl-h2">
+            What people say <i>after a session.</i>
+          </h2>
+          <p className="pl-body max-w-[640px]">Real voices from the room — tap to listen, or read what they said.</p>
+        </div>
 
         {/* Not `hidden`: a display:none media element is not reliably playable
             on iOS, so it stays in the render tree but out of sight. */}
@@ -91,31 +92,29 @@ export function VoiceWall({ initial }: { initial?: PublicTestimonial[] }) {
           playsInline
           className="pointer-events-none absolute h-px w-px opacity-0"
         />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {items.map(t => {
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-6 gap-y-10">
+          {items.map((t, i) => {
             const on = playing === t.id;
             return (
-              <div
-                key={t.id}
-                className={`rounded-xl border bg-white p-5 transition-colors ${on ? 'border-accent' : 'border-ink-200'}`}
-              >
-                <div className="flex items-center gap-3">
+              <article key={t.id} className="pl-rule flex flex-col gap-3 pt-[18px]">
+                <div className="flex items-center gap-4">
                   <button
                     type="button"
                     onClick={() => toggle(t)}
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg transition ${on ? 'bg-accent text-white' : 'bg-accent-soft text-accent hover:bg-accent hover:text-white'}`}
-                    aria-label={on ? 'Pause' : 'Play'}
+                    className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-[1.2px] transition-colors"
+                    style={{ background: DISC_FILLS[i % DISC_FILLS.length], borderColor: on ? '#3a2a3f' : 'transparent' }}
+                    aria-label={on ? `Pause ${t.name}` : `Play ${t.name}`}
                   >
-                    {on ? '❚❚' : '▶'}
+                    <PlayGlyph playing={on} />
                   </button>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-ink-900">{t.name}</p>
-                    {t.role && <p className="truncate text-[11px] text-ink-500">{t.role}</p>}
-                  </div>
                   <Bars active={on} />
                 </div>
+                <div>
+                  <p className="m-0 font-garamond text-[20px] font-medium leading-tight">{t.name}</p>
+                  {t.role && <p className="pl-key m-0">{t.role}</p>}
+                </div>
                 {failed === t.id && (
-                  <p className="mt-3 text-[12px] text-accent">
+                  <p className="pl-small m-0 text-brick">
                     Couldn&apos;t play that one here —{' '}
                     <a href={t.audioUrl} target="_blank" rel="noreferrer" className="underline">
                       open the audio
@@ -124,9 +123,9 @@ export function VoiceWall({ initial }: { initial?: PublicTestimonial[] }) {
                   </p>
                 )}
                 {t.transcript && (
-                  <blockquote className="mt-3 text-[13px] italic leading-relaxed text-ink-600">&ldquo;{t.transcript}&rdquo;</blockquote>
+                  <blockquote className="m-0 font-garamond text-[17px] italic leading-[1.45]">&ldquo;{t.transcript}&rdquo;</blockquote>
                 )}
-              </div>
+              </article>
             );
           })}
         </div>
@@ -135,13 +134,16 @@ export function VoiceWall({ initial }: { initial?: PublicTestimonial[] }) {
   );
 }
 
+// Five grounds for the five play discs, from the Plates palette.
+const DISC_FILLS = ['#ebb8b5', '#dfa33a', '#8fb0d3', '#9fb08a', '#c8b3d6'];
+
 function Bars({ active }: { active: boolean }) {
   return (
     <div className="flex h-8 items-end gap-[3px]" aria-hidden>
       {[0, 1, 2, 3, 4].map(i => (
         <span
           key={i}
-          className={`w-[3px] rounded-full ${active ? 'bg-accent' : 'bg-ink-200'}`}
+          className={`w-[3px] ${active ? 'bg-plum' : 'bg-plum/25'}`}
           style={
             active
               ? { height: '100%', animation: `vw-bar 0.9s ease-in-out ${i * 0.12}s infinite alternate` }

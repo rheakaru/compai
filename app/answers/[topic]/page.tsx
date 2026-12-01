@@ -70,7 +70,7 @@ export default async function AnswerTopicPage({ params }: { params: Promise<{ to
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ))}
 
-      <section className="border-b border-ink-200/60">
+      <section className="border-b border-ink-200/60 bg-powder">
         <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
           <p className="eyebrow">
             <Link href="/answers" className="hover:text-accent">
@@ -93,7 +93,7 @@ export default async function AnswerTopicPage({ params }: { params: Promise<{ to
         </div>
       </section>
 
-      <section className="border-b border-ink-200/60 bg-cream-50">
+      <section className="border-b border-ink-200/60 bg-blush">
         <div className="mx-auto max-w-3xl px-6 py-12">
           <p className="eyebrow">More answers</p>
           <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">

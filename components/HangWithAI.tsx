@@ -4,6 +4,8 @@
 // runs in Bangalore and Hyderabad. Sits at heyrhai.com/hang-w-ai. Uses the
 // same design system as RhaiHome so the two pages feel like one site.
 
+import { PlatesWordmark } from './plates/Plates';
+
 const CONTACT_EMAIL = 'rhea@heyrhai.com';
 const INTROS_WHATSAPP = 'https://chat.whatsapp.com/BSZLG7tXuZm85IaaaVj7fN';
 const PERSONAL_SITE = 'https://rheakaru.github.io';
@@ -12,28 +14,24 @@ export function HangWithAI() {
   return (
     <main className="min-h-screen bg-cream text-ink-900">
       {/* Top bar — matches the homepage so the two pages feel like one site. */}
-      <header className="border-b border-ink-200/60">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-          <a href="/" className="flex items-baseline gap-2 text-ink-900">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
-            <span className="font-display text-[17px] font-medium tracking-tight">Rhai</span>
+      <header className="border-b border-plum/20 bg-paper">
+        <div className="pl-wrap flex min-h-[72px] flex-wrap items-center gap-x-6 gap-y-2 py-3">
+          <a href="/" className="mr-auto no-underline" aria-label="Rhai, home">
+            <PlatesWordmark size="lg" />
           </a>
-          <div className="flex items-center gap-4 text-xs">
-            <a href="/#work" className="text-ink-500 hover:text-ink-900">Work</a>
-            <a href="/#tool" className="text-ink-500 hover:text-ink-900">Free tool</a>
-            <a href="/#contact" className="text-ink-500 hover:text-ink-900">Contact</a>
-            <a
-              href="#join"
-              className="rounded-md border border-ink-300 bg-white/70 px-3 py-1.5 font-medium text-ink-800 hover:bg-white"
-            >
-              Join a session →
-            </a>
-          </div>
+          <nav aria-label="Site" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-cormorant text-[17px] font-medium">
+            <a href="/#work" className="no-underline hover:text-brick">Work</a>
+            <a href="/#tool" className="no-underline hover:text-brick">Free tool</a>
+            <a href="/#contact" className="no-underline hover:text-brick">Contact</a>
+          </nav>
+          <a href="#join" className="pl-btn whitespace-nowrap">
+            Join a session →
+          </a>
         </div>
       </header>
 
       {/* Hero. */}
-      <section className="border-b border-ink-200/60">
+      <section className="border-b border-ink-200/60 bg-lilac">
         <div className="mx-auto max-w-5xl px-6 py-24 sm:py-32">
           <p className="eyebrow">Community · Free · In person</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-ink-900 sm:text-6xl">
@@ -65,7 +63,7 @@ export function HangWithAI() {
       </section>
 
       {/* Stat strip — proof-of-work numbers. */}
-      <section className="border-b border-ink-200/60 bg-cream-100">
+      <section className="border-b border-ink-200/60 bg-ochre">
         <div className="mx-auto max-w-5xl px-6 py-16">
           <p className="eyebrow">The numbers so far</p>
           <div className="mt-8 grid gap-8 sm:grid-cols-4">
@@ -241,7 +239,7 @@ export function HangWithAI() {
       </section>
 
       {/* What people build. */}
-      <section className="border-b border-ink-200/60 bg-cream-100">
+      <section className="border-b border-ink-200/60 bg-sage">
         <div className="mx-auto max-w-5xl px-6 py-20">
           <p className="eyebrow">What people build</p>
           <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight text-ink-900 sm:text-4xl">
@@ -324,7 +322,7 @@ export function HangWithAI() {
       </section>
 
       {/* Readings. */}
-      <section className="border-b border-ink-200/60 bg-cream-100">
+      <section className="border-b border-ink-200/60 bg-blush">
         <div className="mx-auto max-w-5xl px-6 py-20">
           <p className="eyebrow">What we send you home with</p>
           <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight text-ink-900 sm:text-4xl">
@@ -448,7 +446,7 @@ export function HangWithAI() {
       </section>
 
       {/* Join. */}
-      <section id="join" className="border-b border-ink-200/60">
+      <section id="join" className="border-b border-ink-200/60 bg-powder">
         <div className="mx-auto max-w-5xl px-6 py-20">
           <p className="eyebrow">How to join</p>
           <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight text-ink-900 sm:text-4xl">
@@ -529,17 +527,17 @@ export function HangWithAI() {
         </div>
       </section>
 
-      <footer className="border-t border-ink-200/60">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-[11px] text-ink-400">
+      <footer className="pl-on-dark bg-plum text-paper">
+        <div className="pl-wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-10 font-cormorant text-[16px] font-medium">
           <p>Hang w AI · Free · In person · Bangalore + Hyderabad.</p>
-          <p className="flex items-center gap-4">
-            <a href="/" className="hover:text-ink-700">
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a href="/" className="no-underline hover:underline">
               heyrhai.com
             </a>
-            <a href={PERSONAL_SITE} target="_blank" rel="noreferrer" className="hover:text-ink-700">
+            <a href={PERSONAL_SITE} target="_blank" rel="noreferrer" className="no-underline hover:underline">
               rheakaru.github.io
             </a>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ink-700">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="no-underline hover:underline">
               {CONTACT_EMAIL}
             </a>
           </p>

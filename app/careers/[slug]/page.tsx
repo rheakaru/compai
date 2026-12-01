@@ -79,7 +79,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
 
       <article>
         {/* Role header */}
-        <header className="border-b border-ink-200/60">
+        <header className="border-b border-ink-200/60 bg-ochre">
           <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
             <Link href="/careers" className="text-xs text-ink-400 hover:text-ink-700">
               ← All roles
@@ -117,7 +117,7 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
         </div>
 
         {/* Apply again at the bottom — people decide at the end. */}
-        <section className="border-t border-ink-200/60 bg-cream-100">
+        <section className="border-t border-ink-200/60 bg-blush">
           <div className="mx-auto max-w-3xl px-6 py-16">
             <p className="eyebrow">Apply</p>
             <h2 className="mt-3 font-display text-3xl tracking-tight text-ink-900">

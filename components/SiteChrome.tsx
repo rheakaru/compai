@@ -10,6 +10,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from './AuthProvider';
+import { PlatesWordmark } from './plates/Plates';
 
 export const INSTAGRAM_URL = 'https://www.instagram.com/heyrhai/';
 export const PERSONAL_SITE = 'https://rheakaru.github.io';
@@ -30,65 +31,77 @@ const NAV = [
 export function SiteHeader() {
   const { user } = useAuth();
   const pathname = usePathname();
-  // Below `sm` the nav links used to be `hidden sm:inline` with no way to
-  // reach them — the whole site was unnavigable on a phone. They now live
-  // behind a disclosure button.
+  // Below `md` the nav links live behind a disclosure button, so the site
+  // stays navigable on a phone.
   const [open, setOpen] = useState(false);
   const cta = { href: user ? '/leads' : '/#contact', label: user ? 'Dashboard →' : 'Start a conversation' };
+  const isActive = (href: string) => {
+    const path = href.split('#')[0];
+    return path !== '/' && !!pathname?.startsWith(path);
+  };
 
   return (
-    <header className="relative border-b border-ink-200/60">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
-        <Link href="/" className="flex items-baseline gap-2 text-ink-900" onClick={() => setOpen(false)}>
-          <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
-          <span className="font-display text-[17px] font-medium tracking-tight">Rhai</span>
+    <header className="plates relative border-b border-plum/20 bg-paper text-plum">
+      <div className="pl-wrap flex min-h-[72px] items-center gap-4 py-3 lg:gap-8">
+        <Link href="/" className="mr-auto no-underline" onClick={() => setOpen(false)} aria-label="Rhai, home">
+          <PlatesWordmark size="lg" />
         </Link>
 
-        <div className="flex items-center gap-4 text-xs">
+        <nav aria-label="Site" className="hidden flex-wrap items-center gap-x-6 gap-y-2 font-cormorant text-[17px] font-medium md:flex">
           {NAV.map(item => (
-            <Link key={item.href} href={item.href} className="hidden text-ink-500 hover:text-ink-900 sm:inline">
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`border-b-[1.2px] pb-0.5 no-underline hover:text-brick ${
+                isActive(item.href) ? 'border-plum' : 'border-transparent'
+              }`}
+            >
               {item.label}
             </Link>
           ))}
-          <Link
-            href={cta.href}
-            className="whitespace-nowrap rounded-md border border-ink-300 bg-white/70 px-3 py-1.5 font-medium text-ink-800 hover:bg-white"
-          >
-            {cta.label}
-          </Link>
-          <button
-            type="button"
-            onClick={() => setOpen(o => !o)}
-            aria-expanded={open}
-            aria-controls="site-mobile-nav"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            className="-mr-1 flex h-8 w-8 items-center justify-center rounded-md text-ink-700 hover:bg-white/70 sm:hidden"
-          >
-            <span aria-hidden className="text-base leading-none">{open ? '✕' : '☰'}</span>
-          </button>
-        </div>
+        </nav>
+        <Link href={cta.href} className="pl-btn hidden whitespace-nowrap sm:inline-flex">
+          {cta.label}
+        </Link>
+        <button
+          type="button"
+          onClick={() => setOpen(o => !o)}
+          aria-expanded={open}
+          aria-controls="site-mobile-nav"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          className="-mr-2 flex h-11 w-11 items-center justify-center md:hidden"
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+            {open ? (
+              <path d="M5 5 L17 17 M17 5 L5 17" />
+            ) : (
+              <path d="M3 6 H19 M3 11 H19 M3 16 H19" />
+            )}
+          </svg>
+        </button>
       </div>
 
       {open && (
-        <nav
-          id="site-mobile-nav"
-          className="absolute inset-x-0 top-full z-40 border-b border-ink-200/60 bg-cream shadow-sm sm:hidden"
-        >
-          <ul className="mx-auto max-w-5xl px-6 py-2">
-            {NAV.map(item => {
-              const active = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href.split('#')[0]) && item.href.split('#')[0] !== '/');
-              return (
-                <li key={item.href} className="border-b border-ink-200/50 last:border-0">
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={`block py-3 text-sm ${active ? 'text-ink-900' : 'text-ink-600'} hover:text-ink-900`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
+        <nav id="site-mobile-nav" aria-label="Site" className="absolute inset-x-0 top-full z-40 border-b border-plum/20 bg-paper md:hidden">
+          <ul className="pl-wrap py-2">
+            {NAV.map(item => (
+              <li key={item.href} className="border-b border-plum/15 last:border-0">
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`block py-3.5 font-cormorant text-[19px] font-medium no-underline hover:text-brick ${
+                    isActive(item.href) ? 'underline underline-offset-4' : ''
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+            <li className="py-4 sm:hidden">
+              <Link href={cta.href} onClick={() => setOpen(false)} className="pl-btn">
+                {cta.label}
+              </Link>
+            </li>
           </ul>
         </nav>
       )}
@@ -96,19 +109,32 @@ export function SiteHeader() {
   );
 }
 
+const FOOTER_LINKS: { href: string; label: string }[] = [
+  { href: '/#work', label: 'What we do' },
+  { href: '/workshops', label: 'Workshops' },
+  { href: '/workshops/modules', label: 'Module library' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/about', label: 'About' },
+  { href: '/answers', label: 'Answers' },
+  { href: '/instagram', label: 'Instagram posts' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/hang-w-ai', label: 'Hang w AI' },
+  { href: '/hire', label: 'Rhai Interviews' },
+  { href: '/diagnosis', label: 'Diagnosis tool' },
+  { href: '/talk', label: 'Talk to Rhai' },
+  { href: '/privacy', label: 'Privacy' }
+];
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-ink-200/60">
-      <div className="mx-auto max-w-5xl px-6 py-10">
-        <div className="flex flex-wrap items-start justify-between gap-6">
-          <div>
-            <p className="flex items-baseline gap-2 text-ink-900">
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
-              <span className="font-display text-[17px] font-medium tracking-tight">Rhai</span>
-            </p>
-            <p className="mt-2 max-w-xs text-[11px] leading-relaxed text-ink-500">
+    <footer className="plates pl-on-dark bg-plum text-paper">
+      <div className="pl-wrap flex flex-col gap-9 pb-10 pt-16">
+        <div className="flex flex-wrap justify-between gap-10">
+          <div className="flex max-w-sm flex-col gap-3">
+            <PlatesWordmark onDark size="lg" />
+            <p className="font-garamond text-[17px] italic leading-snug">
               An AI practice by{' '}
-              <Link href="/about/rhea-karuturi" className="underline decoration-ink-200 underline-offset-2 hover:text-ink-900">
+              <Link href="/about/rhea-karuturi" className="underline decoration-paper/50 underline-offset-4 hover:decoration-paper">
                 Rhea Karuturi
               </Link>
               . Workshops and intelligence dashboards for Indian companies —
@@ -116,43 +142,38 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <nav className="grid grid-cols-2 gap-x-10 gap-y-1.5 text-[11px] sm:grid-cols-3">
-            <Link href="/#work" className="text-ink-500 hover:text-ink-900">What we do</Link>
-            <Link href="/workshops" className="text-ink-500 hover:text-ink-900">Workshops</Link>
-            <Link href="/workshops/modules" className="text-ink-500 hover:text-ink-900">Module library</Link>
-            <Link href="/writing" className="text-ink-500 hover:text-ink-900">Writing</Link>
-            <Link href="/about" className="text-ink-500 hover:text-ink-900">About</Link>
-            <Link href="/answers" className="text-ink-500 hover:text-ink-900">Answers</Link>
-            <Link href="/instagram" className="text-ink-500 hover:text-ink-900">Instagram posts</Link>
-            <Link href="/careers" className="text-ink-500 hover:text-ink-900">Careers</Link>
-            <Link href="/hang-w-ai" className="text-ink-500 hover:text-ink-900">Hang w AI</Link>
-            <Link href="/hire" className="text-ink-500 hover:text-ink-900">Rhai Interviews</Link>
-            <Link href="/diagnosis" className="text-ink-500 hover:text-ink-900">Diagnosis tool</Link>
-            <Link href="/talk" className="text-ink-500 hover:text-ink-900">Talk to Rhai</Link>
-            <Link href="/privacy" className="text-ink-500 hover:text-ink-900">Privacy</Link>
+          <nav
+            aria-label="Footer"
+            className="grid min-w-0 flex-[1_1_480px] grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-x-10 gap-y-2.5 font-cormorant text-[17px] font-medium"
+          >
+            {FOOTER_LINKS.map(l => (
+              <Link key={l.href} href={l.href} className="no-underline hover:underline hover:underline-offset-4">
+                {l.label}
+              </Link>
+            ))}
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink-200/60 pt-5 text-[11px] text-ink-400">
+        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-3 border-t border-paper/35 pt-5 font-cormorant text-[16px] font-medium">
           <p>© {new Date().getFullYear()} Rhai · Rhea Karuturi</p>
-          <p className="flex flex-wrap items-center gap-4">
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-ink-500 hover:text-accent"
+              className="inline-flex items-center gap-1.5 no-underline hover:underline"
               aria-label="Rhai on Instagram — @heyrhai"
             >
               <InstagramGlyph />
               @heyrhai
             </a>
-            <a href={SUBSTACK_URL} target="_blank" rel="noreferrer" className="hover:text-ink-700">
+            <a href={SUBSTACK_URL} target="_blank" rel="noreferrer" className="no-underline hover:underline">
               Substack
             </a>
-            <a href={PERSONAL_SITE} target="_blank" rel="noreferrer" className="hover:text-ink-700">
+            <a href={PERSONAL_SITE} target="_blank" rel="noreferrer" className="no-underline hover:underline">
               rheakaru.github.io
             </a>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ink-700">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="no-underline hover:underline">
               {CONTACT_EMAIL}
             </a>
           </p>

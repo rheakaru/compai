@@ -74,7 +74,7 @@ export default async function WritingPostPage({ params }: { params: Promise<{ sl
       <SiteHeader />
 
       <article>
-        <header className="border-b border-ink-200/60">
+        <header className="border-b border-ink-200/60 bg-powder">
           <div className="mx-auto max-w-3xl px-6 py-16 sm:py-20">
             <Link href="/writing" className="text-xs text-ink-400 hover:text-ink-700">
               ← All writing
@@ -110,7 +110,7 @@ export default async function WritingPostPage({ params }: { params: Promise<{ sl
           )}
         </div>
 
-        <section className="border-t border-ink-200/60 bg-cream-100">
+        <section className="border-t border-ink-200/60 bg-lilac">
           <div className="mx-auto max-w-3xl px-6 py-16">
             <p className="eyebrow">Work with us</p>
             <h2 className="mt-3 font-display text-3xl tracking-tight text-ink-900">

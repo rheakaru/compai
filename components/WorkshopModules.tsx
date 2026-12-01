@@ -16,7 +16,7 @@ export function WorkshopModules() {
       <SiteHeader />
 
       {/* Hero. */}
-      <section className="border-b border-ink-200/60">
+      <section className="border-b border-ink-200/60 bg-mauve">
         <div className="mx-auto max-w-5xl px-6 py-24 sm:py-28">
           <p className="eyebrow">The AI Sessions · {MODULE_COUNT} modules · 60 min — 2 days</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-ink-900 sm:text-6xl">
@@ -46,7 +46,7 @@ export function WorkshopModules() {
       </section>
 
       {/* Section index. */}
-      <section className="border-b border-ink-200/60 bg-cream-100">
+      <section className="border-b border-ink-200/60 bg-lilac">
         <div className="mx-auto max-w-5xl px-6 py-14">
           <p className="eyebrow">Five kinds of module</p>
           <div className="mt-8 grid gap-6 sm:grid-cols-3 lg:grid-cols-5">
@@ -98,7 +98,7 @@ export function WorkshopModules() {
       ))}
 
       {/* Session shapes. */}
-      <section id="shapes" className="scroll-mt-16 border-b border-ink-200/60 bg-cream-100">
+      <section id="shapes" className="scroll-mt-16 border-b border-ink-200/60 bg-sage">
         <div className="mx-auto max-w-5xl px-6 py-20">
           <p className="eyebrow">Common session shapes</p>
           <h2 className="mt-3 font-display text-3xl tracking-tight text-ink-900 sm:text-4xl">

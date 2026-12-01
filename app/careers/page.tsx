@@ -22,7 +22,7 @@ export default function CareersPage() {
     <main className="min-h-screen bg-cream text-ink-900">
       <SiteHeader />
 
-      <section className="border-b border-ink-200/60">
+      <section className="border-b border-ink-200/60 bg-ochre">
         <div className="mx-auto max-w-3xl px-6 py-20 sm:py-24">
           <p className="eyebrow">Careers</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.08] tracking-tight text-ink-900 sm:text-5xl">

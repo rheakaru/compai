@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Token values behind tailwind.config.ts's cream / ink / accent. These are the
+   operator dashboard's; the public site re-points them under `.plates`. */
+:root {
+  --cream: 246 242 234;
+  --cream-50: 251 249 244;
+  --cream-200: 237 230 216;
+  --ink-50: 247 245 240;
+  --ink-100: 232 229 219;
+  --ink-200: 207 204 192;
+  --ink-300: 168 165 154;
+  --ink-400: 122 119 112;
+  --ink-500: 84 82 76;
+  --ink-600: 59 58 52;
+  --ink-700: 42 41 36;
+  --ink-800: 26 26 22;
+  --ink-900: 15 15 12;
+  --accent: 198 74 31;
+  --accent-50: 253 242 237;
+  --accent-100: 251 225 211;
+  --accent-600: 167 61 24;
+  --fs-xs: 0.75rem;
+  --lh-xs: 1rem;
+  --fs-sm: 0.875rem;
+  --lh-sm: 1.25rem;
+  --fs-base: 1rem;
+  --lh-base: 1.5rem;
+  --fs-lg: 1.125rem;
+  --lh-lg: 1.75rem;
+}
+
 @layer base {
   html,
   body {
@@ -54,4 +84,151 @@
   .badge-user {
     @apply bg-indigo-100 text-indigo-900;
   }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Rhai Plates — heyrhai.com's public look (design system: "Rhai Plates").
+   Flat colour, no texture, no shadows, square corners, discs for photos and
+   badges. EB Garamond for words, Cormorant Garamond for labels and keys.
+
+   `.plates` scopes it: the class re-points the shared cream / ink / accent
+   tokens at the plum-on-cream palette, so pages still written in the older
+   utility classes pick up the new look, and the `pl-*` classes below are the
+   Plates components the rebuilt pages use directly.
+   ─────────────────────────────────────────────────────────────────────────── */
+.plates {
+  --cream: 241 232 216; /* #f1e8d8 */
+  --cream-50: 244 237 224; /* #f4ede0 paper */
+  --cream-200: 235 225 208;
+  --ink-50: 235 225 208;
+  --ink-100: 226 214 198;
+  --ink-200: 196 182 176; /* hairlines */
+  --ink-300: 140 127 138;
+  --ink-400: 99 83 102; /* 5.8:1 on cream */
+  --ink-500: 87 71 89;
+  --ink-600: 74 58 79;
+  --ink-700: 58 42 63; /* plum */
+  --ink-800: 58 42 63;
+  --ink-900: 58 42 63;
+  --accent: 168 71 42; /* brick */
+  --accent-50: 241 232 216;
+  --accent-100: 235 184 181; /* blush */
+  --accent-600: 138 58 34;
+  --fs-xs: 15px;
+  --lh-xs: 1.45;
+  --fs-sm: 17px;
+  --lh-sm: 1.55;
+  --fs-base: 18.5px;
+  --lh-base: 1.6;
+  --fs-lg: 20px;
+  --lh-lg: 1.55;
+  font-family: 'EB Garamond', Garamond, Georgia, serif;
+  font-feature-settings: normal;
+}
+/* Zero specificity, so a `text-*` utility on the same element still wins. */
+:where(.plates) { color: #3a2a3f; }
+.plates .font-sans,
+.plates .font-display,
+.plates .display {
+  font-family: 'EB Garamond', Garamond, Georgia, serif;
+  letter-spacing: 0;
+}
+.plates .font-mono {
+  font-family: 'Cormorant Garamond', 'EB Garamond', Garamond, serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+/* Garamond sets small: the named sizes are lifted through --fs-* above; the
+   few arbitrary label sizes are lifted here (zero-specificity scope, so a
+   responsive size on the same element still wins). */
+:where(.plates) .text-\[10px\] { font-size: 12.5px; }
+:where(.plates) .text-\[11px\] { font-size: 14px; }
+:where(.plates) .text-\[12px\] { font-size: 15px; }
+:where(.plates) .text-\[13px\] { font-size: 16px; }
+.plates .eyebrow {
+  font-family: 'Cormorant Garamond', 'EB Garamond', serif;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #3a2a3f;
+}
+/* Square corners on everything rectangular; only discs stay round. */
+.plates [class*='rounded']:not(.rounded-full) { border-radius: 0 !important; }
+.plates [class*='shadow'] { box-shadow: none !important; }
+.plates [class~='bg-white'],
+.plates [class~='bg-white/70'],
+.plates [class~='bg-white/80'],
+.plates [class~='bg-white/60'],
+.plates [class~='bg-white/50'] { background-color: #f4ede0; }
+.plates [class~='hover:bg-white']:hover { background-color: #ebe1d0; }
+.plates a:hover { text-decoration-color: currentColor; }
+
+/* On a tinted ground only plum passes 4.5:1, so muted ink and the brick
+   accent fold into plum inside any tint. */
+.plates :is(.bg-blush, .bg-sage, .bg-powder, .bg-ochre, .bg-lilac, .bg-mauve) {
+  --ink-300: 88 70 92;
+  --ink-400: 58 42 63;
+  --ink-500: 58 42 63;
+  --ink-600: 58 42 63;
+  --accent: 58 42 63;
+  --accent-600: 58 42 63;
+}
+/* Older pages: the muted second half of a headline reads as italic here. */
+.plates :is(h1, h2) > .text-ink-400 { color: inherit; font-style: italic; }
+
+/* Plates components. */
+.pl-wrap { max-width: 1240px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+.pl-sec { padding-top: 96px; padding-bottom: 96px; }
+.pl-label {
+  font: 600 12px/1.3 'Cormorant Garamond', 'EB Garamond', serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.pl-key { font: 500 16px/1.45 'Cormorant Garamond', 'EB Garamond', serif; }
+.pl-key i, .pl-letter { font-style: italic; font-weight: 600; font-family: 'Cormorant Garamond', 'EB Garamond', serif; }
+.pl-h1 { margin: 0; font: 400 clamp(40px, 6vw, 64px)/1.04 'EB Garamond', Garamond, serif; }
+.pl-h2 { margin: 0; font: 400 clamp(32px, 4.6vw, 48px)/1.1 'EB Garamond', Garamond, serif; }
+.pl-h3 { margin: 0; font: 400 clamp(26px, 3.2vw, 36px)/1.15 'EB Garamond', Garamond, serif; }
+.pl-body { margin: 0; font: 400 19px/1.55 'EB Garamond', Garamond, serif; }
+.pl-lead { margin: 0; font: 400 21px/1.5 'EB Garamond', Garamond, serif; }
+.pl-small { margin: 0; font: 400 17px/1.5 'EB Garamond', Garamond, serif; }
+.pl-link { font: 500 18px/1.3 'EB Garamond', Garamond, serif; color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pl-link:hover { color: #a8472a; }
+.pl-on-dark .pl-link:hover { color: #ebb8b5; }
+.pl-btn,
+.pl-btn-line,
+.pl-btn-cream,
+.pl-btn-line-cream {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 22px;
+  font: 500 17px/1.1 'EB Garamond', Garamond, serif;
+  text-decoration: none;
+  border: 1.2px solid transparent;
+  transition: background-color 0.15s, color 0.15s;
+}
+.pl-btn { background: #3a2a3f; color: #f1e8d8; border-color: #3a2a3f; }
+.pl-btn:hover { background: #a8472a; border-color: #a8472a; color: #f1e8d8; }
+.pl-btn-line { color: #3a2a3f; border-color: #3a2a3f; }
+.pl-btn-line:hover { background: #3a2a3f; color: #f1e8d8; }
+.pl-btn-cream { background: #f1e8d8; color: #3a2a3f; border-color: #f1e8d8; }
+.pl-btn-cream:hover { background: #3a2a3f; border-color: #3a2a3f; color: #f1e8d8; }
+.pl-btn-line-cream { color: #f1e8d8; border-color: #f1e8d8; }
+.pl-btn-line-cream:hover { background: #f1e8d8; color: #3a2a3f; }
+.pl-rule { border-top: 1.2px solid #3a2a3f; }
+.pl-on-dark .pl-rule { border-color: #f1e8d8; }
+.pl-disc { border-radius: 9999px; }
+.plates :focus-visible { outline: 2px solid #3a2a3f; outline-offset: 3px; }
+.pl-on-dark :focus-visible { outline-color: #f1e8d8; }
+.plates details > summary { list-style: none; cursor: pointer; }
+.plates details > summary::-webkit-details-marker { display: none; }
+@media (max-width: 640px) {
+  .pl-wrap { padding-left: 20px; padding-right: 20px; }
+  .pl-sec { padding-top: 72px; padding-bottom: 72px; }
+  .pl-body { font-size: 18px; }
+  .pl-lead { font-size: 19.5px; }
 }

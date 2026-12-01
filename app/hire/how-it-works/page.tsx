@@ -1,3 +1,4 @@
+import { PlatesWordmark } from '@/components/plates/Plates';
 import Link from 'next/link';
 
 // One-pager for prospective Rhai Interviews clients — how it works, what
@@ -48,10 +49,9 @@ export default function HowItWorksPage() {
     <main className="min-h-screen bg-cream text-ink-900">
       <header className="border-b border-ink-200/60 print:hidden">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-6">
-          <Link href="/" className="flex items-baseline gap-2 text-ink-900">
-            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
-            <span className="font-display text-[17px] font-medium tracking-tight">Rhai</span>
-            <span className="text-[13px] text-ink-400">Interviews</span>
+          <Link href="/" className="flex items-center gap-2.5 no-underline">
+            <PlatesWordmark />
+            <span className="font-cormorant text-[17px] font-medium">Interviews</span>
           </Link>
           <Link href="/hire" className="rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-white hover:bg-accent-600">
             Start free →

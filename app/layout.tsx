@@ -1,4 +1,14 @@
 import type { Metadata, Viewport } from 'next';
+// Rhai Plates type for the public site, bundled from npm (no build-time or
+// runtime fetch from Google). Faces only download where they're used.
+import '@fontsource/eb-garamond/400.css';
+import '@fontsource/eb-garamond/400-italic.css';
+import '@fontsource/eb-garamond/500.css';
+import '@fontsource/eb-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/600-italic.css';
 import './globals.css';
 import { AuthProvider } from '@/components/AuthProvider';
 import { AppShell } from '@/components/AppShell';
