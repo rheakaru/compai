@@ -8,7 +8,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GuestRoomView } from '@/lib/rooms/types';
-import { useTurnRecorder } from './useTurnRecorder';
+import { useTurnRecorder, type SpeechLang } from './useTurnRecorder';
+
+const LANG_KEY = 'rhai.room.lang';
 
 interface Session {
   participantId: string;
@@ -67,7 +69,26 @@ export function RoomGuest({ roomId }: { roomId: string }) {
   const [busy, setBusy] = useState(false);
   const [needsTap, setNeedsTap] = useState<string | null>(null);
 
-  const rec = useTurnRecorder(session ? { roomId, participantId: session.participantId, token: session.token } : null);
+  const [lang, setLangState] = useState<SpeechLang>('en-IN');
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(LANG_KEY) === 'te-IN') setLangState('te-IN');
+    } catch {
+      /* default English */
+    }
+  }, []);
+  const setLang = (l: SpeechLang) => {
+    setLangState(l);
+    try {
+      localStorage.setItem(LANG_KEY, l);
+    } catch {
+      /* in memory only */
+    }
+  };
+  const rec = useTurnRecorder(
+    session ? { roomId, participantId: session.participantId, token: session.token } : null,
+    lang
+  );
   const handledRef = useRef<string | null>(null);
   const tapStartingRef = useRef(false);
 
@@ -395,6 +416,39 @@ export function RoomGuest({ roomId }: { roomId: string }) {
         )}
         {mine && current?.participantId === me && !recording && !needsTap && rec.state === 'idle' && (
           <p className="mt-4 text-sm">It&apos;s your turn — starting your mic…</p>
+        )}
+        {rec.backup && recording && (
+          <p className="mt-4 max-w-xs text-center text-xs text-emerald-50">
+            Using your browser&apos;s transcription as a backup —{' '}
+            {lang === 'te-IN' ? 'listening for Telugu.' : 'listening for English.'}
+          </p>
+        )}
+        {!active && rec.state === 'idle' && (
+          <div className="mt-8 flex flex-col items-center gap-2">
+            <span className="text-[11px] uppercase tracking-eyebrow text-ink-400">I&apos;ll mostly speak</span>
+            <div className="flex rounded-full border border-ink-200 bg-white/70 p-0.5 text-sm" role="radiogroup" aria-label="Language">
+              {(
+                [
+                  ['en-IN', 'English'],
+                  ['te-IN', 'తెలుగు']
+                ] as const
+              ).map(([code, labelText]) => (
+                <button
+                  key={code}
+                  type="button"
+                  role="radio"
+                  aria-checked={lang === code}
+                  onClick={() => setLang(code)}
+                  className={`rounded-full px-4 py-1.5 ${lang === code ? 'bg-ink-900 text-cream' : 'text-ink-600'}`}
+                >
+                  {labelText}
+                </button>
+              ))}
+            </div>
+            <span className="max-w-[16rem] text-center text-[11px] leading-snug text-ink-400">
+              Switching between Telugu and English mid-sentence is fine.
+            </span>
+          </div>
         )}
       </main>
 

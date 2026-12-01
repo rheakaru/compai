@@ -322,10 +322,10 @@ export function RoomConsole({ roomId }: { roomId: string }) {
               <button type="button" disabled={!turns.length} onClick={() => void copy('md', markdown)} className="rounded-md border border-ink-200 bg-white px-2.5 py-1.5 text-xs text-ink-700 hover:bg-cream-50 disabled:opacity-40">
                 {copied === 'md' ? 'Copied' : 'Copy'}
               </button>
-              <button type="button" disabled={!turns.length} onClick={() => download(`${slug(room.name)}.md`, markdown, 'text/markdown')} className="rounded-md border border-ink-200 bg-white px-2.5 py-1.5 text-xs text-ink-700 hover:bg-cream-50 disabled:opacity-40">
+              <button type="button" disabled={!turns.length} onClick={() => download(`${slug(room.name)}.md`, markdown, 'text/markdown;charset=utf-8')} className="rounded-md border border-ink-200 bg-white px-2.5 py-1.5 text-xs text-ink-700 hover:bg-cream-50 disabled:opacity-40">
                 Download .md
               </button>
-              <button type="button" disabled={!turns.length} onClick={() => download(`${slug(room.name)}.txt`, plain, 'text/plain')} className="rounded-md border border-ink-200 bg-white px-2.5 py-1.5 text-xs text-ink-700 hover:bg-cream-50 disabled:opacity-40">
+              <button type="button" disabled={!turns.length} onClick={() => download(`${slug(room.name)}.txt`, plain, 'text/plain;charset=utf-8')} className="rounded-md border border-ink-200 bg-white px-2.5 py-1.5 text-xs text-ink-700 hover:bg-cream-50 disabled:opacity-40">
                 Download .txt
               </button>
             </div>
